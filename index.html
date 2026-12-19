@@ -1,8 +1,33 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Wildreach</title><link rel="icon" href="./favicon.svg">  <script type="module" crossorigin src="./assets/index-CueFLXwY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DFX47RBg.css">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Wildreach</title><link rel="icon" href="./favicon.svg">  <script type="module" crossorigin src="./assets/index-CGI0xl8w.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C4Qt3lft.css">
 </head>
 <body>
+<style>
+html,body{background:#11131c}
+#arrival{position:fixed;inset:0;z-index:99;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 43%,#353541,#181923 56%,#0d0f17);color:#ffefd4;transition:opacity .4s}
+#arrival svg{width:min(86vw,460px,85vh);margin:auto;display:block}
+#arrival strong{font:italic bold clamp(38px,9vw,68px)/1.15 Georgia,serif;letter-spacing:-2px}
+#arrival span{margin:18px auto 0;max-width:85vw;font:600 11px/1.6 system-ui;letter-spacing:2px;text-transform:uppercase;color:#ecc18a}
+#arrival span::after{content:"";display:block;margin:18px auto 0;width:144px;height:2px;background:linear-gradient(90deg,#49404a 20%,#ffcb83,#49404a 80%) 0 0/200% 100%;animation:journey 1.5s ease-in-out infinite alternate}
+#arrival a{color:inherit;font:16px system-ui;margin-top:16px}
+#arrival.done{opacity:0;pointer-events:none}
+@keyframes journey{to{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){#arrival span::after{animation:none}#arrival{transition:none}}
+</style>
+<div id="arrival" role="status">
+<svg viewBox="0 0 460 154" aria-hidden="true">
+ <defs><path id="fir" d="M0 0l-9 24 5-2-11 22 8-4-14 26 18-6v12h6V60l18 6L8 40l8 4L4 22l6 2Z"/></defs>
+ <circle fill="#f4bd78" cx="247" cy="62" r="47"/>
+ <path fill="#68575a" d="M40 126 139 52 159 72 178 59 217 94 287 31 306 54 318 48 423 129Z"/>
+ <path fill="#302e38" stroke="#eac79b" stroke-width="1.6" d="M22 139 116 78 149 98 197 33 260 104 283 82 300 97 337 60 433 139"/>
+ <path fill="#f7dbb6" d="M197 33l-32 44 24-18 6 10 4-17 25 12ZM337 60l-19 20 17-10 10 12-2-11 20 11Z"/>
+ <g fill="#13141c"><path d="M0 141 82 104 170 136 211 119 275 133 377 99 460 141 230 149Z"/>
+ <use href="#fir" x="80" y="44"/><use href="#fir" x="52" y="63"/><use href="#fir" x="112" y="58"/><use href="#fir" x="366" y="51"/><use href="#fir" x="393" y="38"/><use href="#fir" x="414" y="65"/></g>
+ <path fill="none" stroke="#e5ba88" stroke-width="2" d="M124 30l9 5 9-7m-1 15 6 4 7-6m143 101-61 1 13-5-61-1"/>
+</svg>
+<strong>Wildreach</strong><span>Loading the valley</span><a hidden href="">Try again</a>
+</div>
 <canvas id="view"></canvas><div id="shade"></div>
 <header><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><circle cx="27" cy="27" r="24"/><path d="M6 38 22 15 32 31 38 23 49 37M14 27l8-4 5 3M13 40l13-5 14 5"/><circle cx="33" cy="15" r="3" fill="currentColor" stroke="none"/></svg><div>Wildreach<small><i data-lucide="map-pin"></i><span id="region"></span></small></div></header>
 <div id="compass"><div id="ticks"></div></div>
@@ -23,6 +48,7 @@
 <p>Find chests at 3.75 m and enter caves at 6 m. Visit the cottage cabinet to see your collection. Hold Dig or F to excavate. Look down to dig closer. Worms automatically shorten the wait for a bite. Look for gold glints on the ground. Acorns and flowers decorate your cottage. At the lake, cast and wait for a bite before reeling in.</p>
 <div id="saveStatus"></div></section>
 <section id="panel" hidden><h2>World controls</h2>
+<label>Weather<select id="weatherChoice"></select></label>
 <label>Time of day <output></output><input id="hour" type="range" min="0" max="23.99" step=".01" value="16"></label>
 <label>Wind <output></output><input id="wind" type="range" value="35"></label>
 <label>Sound <output></output><input id="sound" type="range" value="0"></label>
